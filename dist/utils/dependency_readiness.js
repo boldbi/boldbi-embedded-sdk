@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.waitForDependencyReadiness = waitForDependencyReadiness;
+exports.waitForDependencyReadiness = void 0;
 /** Event-driven wakeup around the SDK's existing readiness predicate. */
 function waitForDependencyReadiness(isReady, isCurrent, onReady, listen = true) {
     let ended = false, poll, wake;
@@ -41,3 +41,4 @@ function waitForDependencyReadiness(isReady, isCurrent, onReady, listen = true) 
     check();
     return cancel;
 }
+exports.waitForDependencyReadiness = waitForDependencyReadiness;

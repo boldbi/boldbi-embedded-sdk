@@ -183,7 +183,8 @@ exports.DefaultConstructor = {
         anonymousToken: {
             isEnabled: false,
             groupName: '',
-            userEmail: ''
+            userEmail: '',
+            userIdentifier: ''
         },
         layoutSettings: {
             hideDesignerScroller: false

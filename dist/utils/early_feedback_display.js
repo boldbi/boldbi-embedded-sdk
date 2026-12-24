@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.EARLY_FEEDBACK_PENDING_MASK_TIMEOUT_MS = void 0;
-exports.beginEarlyFeedbackDisplay = beginEarlyFeedbackDisplay;
+exports.beginEarlyFeedbackDisplay = exports.EARLY_FEEDBACK_PENDING_MASK_TIMEOUT_MS = void 0;
 /**
  * Upper bound for masking the designer's centred loaders while the layout
  * projection and shared visual assets are still pending. After it elapses the
@@ -227,3 +226,4 @@ function beginEarlyFeedbackDisplay(owner, host, receipt, assets, options) {
     }).catch(() => finish(true));
     return () => finish(true);
 }
+exports.beginEarlyFeedbackDisplay = beginEarlyFeedbackDisplay;

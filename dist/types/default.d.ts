@@ -146,6 +146,7 @@ export declare const DefaultConstructor: {
             isEnabled: boolean;
             groupName: string;
             userEmail: string;
+            userIdentifier: string;
         };
         layoutSettings: {
             hideDesignerScroller: boolean;

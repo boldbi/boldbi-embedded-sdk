@@ -418,6 +418,12 @@ export declare class BoldBI {
     _addJquerydependentFiles: any;
     _getCloudLinks(): any;
     _loadDepedentFiles(): any;
+    /**
+     * Reads the filters the page supplied for the AI features. They may be given at the top level of the embed
+     * options or under settings.aiAssistant (or embedAiAssistant), in any letter case. The Bold BI server combines
+     * them with the filters in the signed embed token and never lets them widen what the token allows.
+     */
+    _getAiEmbedFilters(): any;
     _loadBingmapDependentFiles(): any;
     _loadAzureMapDependentFiles(): any;
     _isDashboardCommentEnabled(): boolean;
@@ -645,6 +651,8 @@ export declare class BoldBI {
     _uuidv4Generator(): string;
     _isEmptyOrSpaces(str: string): any;
     _isNullOrUndefined(value: string): any;
+    private _validateEmbedUsername;
+    private _validateAnonymousToken;
     _validateOptions: any;
     _isUrl(str: string): any;
     _throwError(errorMsg: any, embedContainerId?: string): any;
