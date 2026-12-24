@@ -655,14 +655,14 @@ export class BoldBI {
             throw new Error(errorMessages['EmptyDbrdOrViewID']);
         }
         if (this.embedOptions.anonymousToken.isEnabled) {
-            const { groupName, userEmail } = this.embedOptions.anonymousToken;
-            if (this._isEmptyOrSpaces(groupName) && this._isEmptyOrSpaces(userEmail)) {
+            const { groupName, userEmail, userIdentifier } = this.embedOptions.anonymousToken;
+            if (this._isEmptyOrSpaces(groupName) && this._isEmptyOrSpaces(userEmail) && this._isEmptyOrSpaces(userIdentifier)) {
                 throw new Error(errorMessages['AnonymousEmailandGroup']);
             }
             if (this._isEmptyOrSpaces(groupName)) {
                 throw new Error(errorMessages['AnonymousGroup']);
             }
-            if (this._isEmptyOrSpaces(userEmail)) {
+            if (this._isEmptyOrSpaces(userEmail) && this._isEmptyOrSpaces(userIdentifier)) {
                 throw new Error(errorMessages['AnonymousEmail']);
             }
         }
@@ -2859,6 +2859,34 @@ export class BoldBI {
         }
     }
 
+    /**
+     * Reads the filters the page supplied for the AI features. They may be given at the top level of the embed
+     * options or under settings.aiAssistant (or embedAiAssistant), in any letter case. The Bold BI server combines
+     * them with the filters in the signed embed token and never lets them widen what the token allows.
+     */
+    _getAiEmbedFilters(): any {
+        const pick = (source: any, names: string[]): any[] => {
+            if (!source) { return []; }
+            for (const key of Object.keys(source)) {
+                if (names.indexOf(key.toLowerCase()) >= 0 && Array.isArray(source[`${key}`])) {
+                    return source[`${key}`];
+                }
+            }
+            return [];
+        };
+        const sources: any[] = [this.embedOptions.settings?.aiAssistant, this.embedOptions.settings, this.embedOptions.embedAiAssistant, this.embedOptions];
+        let dataSourceFilters: any[] = [];
+        let dashboardParameters: any[] = [];
+        for (const source of sources) {
+            if (dataSourceFilters.length === 0) { dataSourceFilters = pick(source, ['datasourcefilters']); }
+            if (dashboardParameters.length === 0) { dashboardParameters = pick(source, ['dashboardparameters']); }
+        }
+        if (dataSourceFilters.length === 0 && dashboardParameters.length === 0) {
+            return null;
+        }
+        return { dataSourceFilters: dataSourceFilters, dashboardParameters: dashboardParameters };
+    }
+
     _loadBingmapDependentFiles(): any {
         const scriptTag: any = document.createElement('script');
         if (this.embedOptions.nonce) {
@@ -3793,12 +3821,22 @@ export class BoldBI {
                     }
                     
                 }
+                const aiEmbedFilters: any = this._getAiEmbedFilters();
+                if (aiEmbedFilters && dashboardOptions.embedAiAssistant) {
+                    dashboardOptions.embedAiAssistant.dataSourceFilters = aiEmbedFilters.dataSourceFilters;
+                    dashboardOptions.embedAiAssistant.dashboardParameters = aiEmbedFilters.dashboardParameters;
+                }
                 dashboardOptions.isAiSummariesEnabledGlobally = typeof this.embedOptions.embedAiAssistant?.summary?.enabled === 'boolean' ? this.embedOptions.embedAiAssistant?.summary?.enabled : this.embedOptions.settings?.aiAssistant?.summary?.enabled ?? false;
                 if (dashboardOptions.isAiSummariesEnabledGlobally) {
                     dashboardOptions.embedAiAssistant = dashboardOptions.embedAiAssistant || {};
                     dashboardOptions.embedAiAssistant.summarization = dashboardOptions.embedAiAssistant.summarization || {};
                     dashboardOptions.embedAiAssistant.summarization.enableWidgetSummary = typeof this.embedOptions.embedAiAssistant?.summary?.includeWidgetSummary === 'boolean' ? this.embedOptions.embedAiAssistant?.summary?.includeWidgetSummary : this.embedOptions.settings.aiAssistant?.summary?.widget ?? false;
                     dashboardOptions.embedAiAssistant.summarization.enableDashboardSummary = typeof this.embedOptions.embedAiAssistant?.summary?.includeDashboardSummary === 'boolean' ? this.embedOptions.embedAiAssistant?.summary?.includeDashboardSummary : this.embedOptions.settings?.aiAssistant?.summary?.dashboard ?? false;
+                }
+
+                // Common AI option: override the server value only when the embedder passes it explicitly
+                if (typeof this.embedOptions.settings?.aiAssistant?.multiModelSelection === 'boolean') {
+                    dashboardOptions.isMultiModelSelectionEnabled = this.embedOptions.settings.aiAssistant.multiModelSelection;
                 }
 
                 if (that.embedOptions.mode == BoldBI.Mode.AIAssistant) {
@@ -6825,8 +6863,14 @@ export class BoldBI {
             '&embed_expirationtime=' + this.embedOptions.expirationTime;
 
         if (this.embedOptions.anonymousToken.isEnabled) {
-            const { groupName, userEmail } = this.embedOptions.anonymousToken;
-            embedQueryString += `&embed_user_email=${userEmail}&embed_anonymous_token=true&embed_authorize_group=${groupName}`;
+            const { groupName, userEmail, userIdentifier } = this.embedOptions.anonymousToken;
+            const identity = this._isEmptyOrSpaces(userIdentifier) ? `embed_user_email=${userEmail}` : `embed_anonymous_user_id=${encodeURIComponent(userIdentifier)}`;
+            embedQueryString += `&${identity}&embed_anonymous_token=true&embed_authorize_group=${groupName}`;
+        }
+
+        if (this.embedOptions.embedUserUsername !== undefined) {
+            const username = encodeURIComponent(this.embedOptions.embedUserUsername);
+            embedQueryString += `&embed_user_username=${username}`;
         }
 
         if (this.embedOptions.viewId) {
@@ -6966,10 +7010,39 @@ export class BoldBI {
         return value == undefined || value == null;
     }
 
-    _validateOptions: any = this.Invoke(function (options: {
-        embedContainerId?: string, viewId?: string, viewName?: string, serverUrl?: string, pinboardName?: string, mode?: any, dashboardIds?: string[], dashboardId?: string, dashboardPath?: string, dashboardPaths?: string[], environment?: any,
-        datasourceId?: string, datasourceName?: string, onError?: any, widgetList?: any, enableDomainMasking?: boolean, hideErrorMessage?: boolean, token?: string, embedToken?: string, resourceVersion?: string
-    }): any {
+    private _validateEmbedUsername(options: IDashboardOptions & { isPublicDashboard?: boolean }): void {
+        if (options.embedUserUsername === undefined) {
+            return;
+        }
+
+        if (typeof options.embedUserUsername !== 'string' || !options.embedUserUsername.trim()) {
+            throw new Error(errorMessages['InvalidEmbedUsername']);
+        }
+
+        const authorizationUrl = options.authorizationServer?.url;
+        if (typeof authorizationUrl !== 'string' || !authorizationUrl.trim() || options.environment === BoldBI.Environment.Cloud || options.enableDomainMasking ||
+            options.token || options.embedToken || options.anonymousToken?.isEnabled || options.embedType === BoldBI.EmbedType.IFrame ||
+            this.useIframeForStrictCsp || options.iframeUrl || options.settings?.iframeUrl || options.isPublicDashboard) {
+            throw new Error(errorMessages['EmbedUsernameAuthorization']);
+        }
+    }
+
+    private _validateAnonymousToken(options: IDashboardOptions): void {
+        if (!options.anonymousToken?.isEnabled) {
+            return;
+        }
+
+        // These values are appended to the signed query string as typed, so reserved characters could add fields.
+        const { groupName, userEmail, userIdentifier } = options.anonymousToken;
+        if (!this._isEmptyOrSpaces(userIdentifier) && !this._isEmptyOrSpaces(userEmail)) {
+            throw new Error(errorMessages['AnonymousSingleIdentity']);
+        }
+        if ([groupName, userEmail, userIdentifier].some(value => typeof value === 'string' && /[&=#+%]/.test(value))) {
+            throw new Error(errorMessages['InvalidAnonymousCharacters']);
+        }
+    }
+
+    _validateOptions: any = this.Invoke(function (options: IDashboardOptions): any {
         const initialOptions : any = options as any;
 
         this.embedOptions = {
@@ -6998,6 +7071,9 @@ export class BoldBI {
         this.restrictMobileView = typeof initialOptions.restrictMobileView === 'boolean' ? initialOptions.restrictMobileView : initialOptions.settings?.restrictMobileView ?? false;
         this.disableAutoRecover = typeof initialOptions.disableAutoRecover === 'boolean' ? initialOptions.disableAutoRecover : initialOptions.settings?.disableAutoRecover ?? false;
         this.useIframeForStrictCsp = typeof initialOptions.useIframeForStrictCsp === 'boolean' ? initialOptions.useIframeForStrictCsp : initialOptions.settings?.useIframeForStrictCsp ?? false;
+
+        this._validateEmbedUsername(options);
+        this._validateAnonymousToken(options);
 
         const dashboardSettings : any = this.embedOptions.dashboardSettings;
         const widgetSettings : any = this.embedOptions.widgetSettings;

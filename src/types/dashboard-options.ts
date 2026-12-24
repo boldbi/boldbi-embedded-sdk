@@ -41,6 +41,8 @@ export interface IDashboardOptions {
     resourceVersion?: string;
     token?: string;
     embedToken?: string;
+    /** Username sent to the host authorization endpoint for signed component embedding. */
+    embedUserUsername?: string;
     iframeUrl?: string;
     useIframeForStrictCsp?: boolean;
     pinboardName?: string;

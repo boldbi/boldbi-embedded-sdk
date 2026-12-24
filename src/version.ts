@@ -1,2 +1,2 @@
-export const packageVersion = "17.3.14";
-export const embedSDKWrapperVersion = "17.3";
+export const packageVersion = "17.4.9";
+export const embedSDKWrapperVersion = "17.4";

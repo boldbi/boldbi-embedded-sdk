@@ -26,4 +26,12 @@ export interface IEmbedAiAssistant {
     exploreMessage?: string;
     widgetSuggestions?: IEmbedAiSuggestions;
     dashboardSuggestions?: IEmbedAiSuggestions;
+    multiModelSelection?: boolean;
+    dataSourceFilters?: IEmbedAiFilter[];
+    dashboardParameters?: IEmbedAiFilter[];
+}
+export interface IEmbedAiFilter {
+    name: string;
+    value: string | number | boolean | Array<string | number | boolean>;
+    operator?: string;
 }

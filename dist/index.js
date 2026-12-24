@@ -338,7 +338,7 @@ class BoldBI {
             }
         });
         this._renderDashboard = this.Invoke(function (responseInfo) {
-            var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18, _19, _20, _21, _22, _23, _24, _25, _26, _27, _28, _29, _30, _31, _32, _33, _34, _35, _36, _37, _38, _39, _40, _41, _42, _43, _44, _45, _46, _47, _48, _49, _50, _51, _52, _53, _54, _55, _56, _57, _58, _59, _60, _61, _62, _63, _64, _65, _66, _67, _68, _69, _70, _71, _72, _73, _74, _75, _76, _77, _78, _79, _80, _81, _82, _83, _84, _85, _86, _87, _88, _89, _90, _91, _92, _93, _94, _95, _96, _97, _98, _99, _100, _101, _102, _103, _104, _105, _106, _107, _108, _109, _110, _111, _112, _113, _114, _115, _116, _117, _118, _119, _120, _121, _122, _123, _124, _125, _126, _127, _128, _129, _130, _131, _132, _133, _134, _135, _136, _137, _138, _139, _140, _141, _142, _143, _144, _145, _146, _147, _148, _149, _150, _151, _152, _153, _154, _155, _156, _157, _158, _159, _160, _161, _162, _163, _164, _165, _166, _167, _168, _169, _170, _171, _172, _173, _174, _175, _176, _177, _178, _179, _180, _181, _182, _183, _184, _185, _186, _187, _188, _189, _190, _191, _192, _193, _194, _195, _196, _197, _198, _199, _200, _201, _202, _203, _204, _205, _206, _207, _208, _209, _210, _211, _212, _213, _214, _215, _216, _217, _218, _219, _220, _221, _222, _223, _224, _225, _226, _227, _228, _229, _230, _231, _232, _233, _234, _235, _236, _237, _238, _239, _240, _241, _242, _243, _244, _245, _246, _247, _248, _249, _250, _251, _252, _253, _254, _255, _256, _257, _258, _259, _260, _261, _262, _263, _264, _265, _266, _267, _268, _269, _270, _271, _272, _273, _274, _275, _276, _277, _278, _279, _280, _281, _282, _283, _284, _285, _286, _287, _288, _289, _290, _291, _292, _293, _294, _295, _296, _297, _298, _299, _300, _301, _302, _303, _304, _305, _306, _307, _308, _309, _310, _311, _312, _313, _314, _315, _316, _317, _318, _319, _320, _321, _322, _323, _324, _325, _326, _327, _328, _329, _330, _331, _332, _333, _334, _335, _336, _337, _338, _339, _340, _341, _342, _343, _344, _345, _346, _347, _348, _349, _350, _351, _352, _353, _354, _355, _356, _357, _358, _359, _360, _361, _362, _363, _364, _365, _366, _367, _368, _369, _370, _371, _372, _373, _374, _375, _376, _377, _378, _379, _380, _381, _382, _383, _384, _385, _386;
+            var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18, _19, _20, _21, _22, _23, _24, _25, _26, _27, _28, _29, _30, _31, _32, _33, _34, _35, _36, _37, _38, _39, _40, _41, _42, _43, _44, _45, _46, _47, _48, _49, _50, _51, _52, _53, _54, _55, _56, _57, _58, _59, _60, _61, _62, _63, _64, _65, _66, _67, _68, _69, _70, _71, _72, _73, _74, _75, _76, _77, _78, _79, _80, _81, _82, _83, _84, _85, _86, _87, _88, _89, _90, _91, _92, _93, _94, _95, _96, _97, _98, _99, _100, _101, _102, _103, _104, _105, _106, _107, _108, _109, _110, _111, _112, _113, _114, _115, _116, _117, _118, _119, _120, _121, _122, _123, _124, _125, _126, _127, _128, _129, _130, _131, _132, _133, _134, _135, _136, _137, _138, _139, _140, _141, _142, _143, _144, _145, _146, _147, _148, _149, _150, _151, _152, _153, _154, _155, _156, _157, _158, _159, _160, _161, _162, _163, _164, _165, _166, _167, _168, _169, _170, _171, _172, _173, _174, _175, _176, _177, _178, _179, _180, _181, _182, _183, _184, _185, _186, _187, _188, _189, _190, _191, _192, _193, _194, _195, _196, _197, _198, _199, _200, _201, _202, _203, _204, _205, _206, _207, _208, _209, _210, _211, _212, _213, _214, _215, _216, _217, _218, _219, _220, _221, _222, _223, _224, _225, _226, _227, _228, _229, _230, _231, _232, _233, _234, _235, _236, _237, _238, _239, _240, _241, _242, _243, _244, _245, _246, _247, _248, _249, _250, _251, _252, _253, _254, _255, _256, _257, _258, _259, _260, _261, _262, _263, _264, _265, _266, _267, _268, _269, _270, _271, _272, _273, _274, _275, _276, _277, _278, _279, _280, _281, _282, _283, _284, _285, _286, _287, _288, _289, _290, _291, _292, _293, _294, _295, _296, _297, _298, _299, _300, _301, _302, _303, _304, _305, _306, _307, _308, _309, _310, _311, _312, _313, _314, _315, _316, _317, _318, _319, _320, _321, _322, _323, _324, _325, _326, _327, _328, _329, _330, _331, _332, _333, _334, _335, _336, _337, _338, _339, _340, _341, _342, _343, _344, _345, _346, _347, _348, _349, _350, _351, _352, _353, _354, _355, _356, _357, _358, _359, _360, _361, _362, _363, _364, _365, _366, _367, _368, _369, _370, _371, _372, _373, _374, _375, _376, _377, _378, _379, _380, _381, _382, _383, _384, _385, _386, _387, _388;
             const that = this;
             const parameter = '';
             if (responseInfo == null) {
@@ -939,12 +939,21 @@ class BoldBI {
                             dashboardOptions.customBrandSettings = Object.assign(Object.assign({}, dashboardOptions.customBrandSettings), { hideHelpLink: typeof ((_358 = (_357 = (_356 = this.embedOptions.settings) === null || _356 === void 0 ? void 0 : _356.aiAssistant) === null || _357 === void 0 ? void 0 : _357.hideIcons) === null || _358 === void 0 ? void 0 : _358.helpLink) === 'boolean' ? (_360 = (_359 = this.embedOptions.settings) === null || _359 === void 0 ? void 0 : _359.aiAssistant.hideIcons) === null || _360 === void 0 ? void 0 : _360.helpLink : false });
                         }
                     }
+                    const aiEmbedFilters = this._getAiEmbedFilters();
+                    if (aiEmbedFilters && dashboardOptions.embedAiAssistant) {
+                        dashboardOptions.embedAiAssistant.dataSourceFilters = aiEmbedFilters.dataSourceFilters;
+                        dashboardOptions.embedAiAssistant.dashboardParameters = aiEmbedFilters.dashboardParameters;
+                    }
                     dashboardOptions.isAiSummariesEnabledGlobally = typeof ((_362 = (_361 = this.embedOptions.embedAiAssistant) === null || _361 === void 0 ? void 0 : _361.summary) === null || _362 === void 0 ? void 0 : _362.enabled) === 'boolean' ? (_364 = (_363 = this.embedOptions.embedAiAssistant) === null || _363 === void 0 ? void 0 : _363.summary) === null || _364 === void 0 ? void 0 : _364.enabled : (_368 = (_367 = (_366 = (_365 = this.embedOptions.settings) === null || _365 === void 0 ? void 0 : _365.aiAssistant) === null || _366 === void 0 ? void 0 : _366.summary) === null || _367 === void 0 ? void 0 : _367.enabled) !== null && _368 !== void 0 ? _368 : false;
                     if (dashboardOptions.isAiSummariesEnabledGlobally) {
                         dashboardOptions.embedAiAssistant = dashboardOptions.embedAiAssistant || {};
                         dashboardOptions.embedAiAssistant.summarization = dashboardOptions.embedAiAssistant.summarization || {};
                         dashboardOptions.embedAiAssistant.summarization.enableWidgetSummary = typeof ((_370 = (_369 = this.embedOptions.embedAiAssistant) === null || _369 === void 0 ? void 0 : _369.summary) === null || _370 === void 0 ? void 0 : _370.includeWidgetSummary) === 'boolean' ? (_372 = (_371 = this.embedOptions.embedAiAssistant) === null || _371 === void 0 ? void 0 : _371.summary) === null || _372 === void 0 ? void 0 : _372.includeWidgetSummary : (_375 = (_374 = (_373 = this.embedOptions.settings.aiAssistant) === null || _373 === void 0 ? void 0 : _373.summary) === null || _374 === void 0 ? void 0 : _374.widget) !== null && _375 !== void 0 ? _375 : false;
                         dashboardOptions.embedAiAssistant.summarization.enableDashboardSummary = typeof ((_377 = (_376 = this.embedOptions.embedAiAssistant) === null || _376 === void 0 ? void 0 : _376.summary) === null || _377 === void 0 ? void 0 : _377.includeDashboardSummary) === 'boolean' ? (_379 = (_378 = this.embedOptions.embedAiAssistant) === null || _378 === void 0 ? void 0 : _378.summary) === null || _379 === void 0 ? void 0 : _379.includeDashboardSummary : (_383 = (_382 = (_381 = (_380 = this.embedOptions.settings) === null || _380 === void 0 ? void 0 : _380.aiAssistant) === null || _381 === void 0 ? void 0 : _381.summary) === null || _382 === void 0 ? void 0 : _382.dashboard) !== null && _383 !== void 0 ? _383 : false;
+                    }
+                    // Common AI option: override the server value only when the embedder passes it explicitly
+                    if (typeof ((_385 = (_384 = this.embedOptions.settings) === null || _384 === void 0 ? void 0 : _384.aiAssistant) === null || _385 === void 0 ? void 0 : _385.multiModelSelection) === 'boolean') {
+                        dashboardOptions.isMultiModelSelectionEnabled = this.embedOptions.settings.aiAssistant.multiModelSelection;
                     }
                     if (that.embedOptions.mode == BoldBI.Mode.AIAssistant) {
                         if (typeof window.BoldBIAI !== 'undefined' && window.BoldBIAI.UnifiedAIAgent) {
@@ -1017,8 +1026,8 @@ class BoldBI {
                         this._removeBlueLoaderUnlessEarlyFeedbackPending(embedContainerId);
                     }
                     if (this.isMultiTab && !this.embedOptions.token && !this.embedOptions.isPublicDashboard && !this.embedOptions.embedToken && embedResponse.ItemDetail.ItemViews) {
-                        const dashboardFilterSettings = (_384 = this.embedOptions.dashboardSettings) === null || _384 === void 0 ? void 0 : _384.filterOverviewSettings;
-                        const viewerFilterOverview = (_386 = (_385 = this.embedOptions.settings) === null || _385 === void 0 ? void 0 : _385.viewer) === null || _386 === void 0 ? void 0 : _386.filterOverview;
+                        const dashboardFilterSettings = (_386 = this.embedOptions.dashboardSettings) === null || _386 === void 0 ? void 0 : _386.filterOverviewSettings;
+                        const viewerFilterOverview = (_388 = (_387 = this.embedOptions.settings) === null || _387 === void 0 ? void 0 : _387.viewer) === null || _388 === void 0 ? void 0 : _388.filterOverview;
                         if (dashboardFilterSettings) {
                             dashboardFilterSettings.viewId = null;
                             dashboardFilterSettings.viewName = null;
@@ -1207,6 +1216,8 @@ class BoldBI {
             this.restrictMobileView = typeof initialOptions.restrictMobileView === 'boolean' ? initialOptions.restrictMobileView : (_h = (_g = initialOptions.settings) === null || _g === void 0 ? void 0 : _g.restrictMobileView) !== null && _h !== void 0 ? _h : false;
             this.disableAutoRecover = typeof initialOptions.disableAutoRecover === 'boolean' ? initialOptions.disableAutoRecover : (_k = (_j = initialOptions.settings) === null || _j === void 0 ? void 0 : _j.disableAutoRecover) !== null && _k !== void 0 ? _k : false;
             this.useIframeForStrictCsp = typeof initialOptions.useIframeForStrictCsp === 'boolean' ? initialOptions.useIframeForStrictCsp : (_m = (_l = initialOptions.settings) === null || _l === void 0 ? void 0 : _l.useIframeForStrictCsp) !== null && _m !== void 0 ? _m : false;
+            this._validateEmbedUsername(options);
+            this._validateAnonymousToken(options);
             const dashboardSettings = this.embedOptions.dashboardSettings;
             const widgetSettings = this.embedOptions.widgetSettings;
             const exportSettings = this.embedOptions.exportSettings;
@@ -1864,14 +1875,14 @@ class BoldBI {
             throw new Error(embeddingLocalization_1.errorMessages['EmptyDbrdOrViewID']);
         }
         if (this.embedOptions.anonymousToken.isEnabled) {
-            const { groupName, userEmail } = this.embedOptions.anonymousToken;
-            if (this._isEmptyOrSpaces(groupName) && this._isEmptyOrSpaces(userEmail)) {
+            const { groupName, userEmail, userIdentifier } = this.embedOptions.anonymousToken;
+            if (this._isEmptyOrSpaces(groupName) && this._isEmptyOrSpaces(userEmail) && this._isEmptyOrSpaces(userIdentifier)) {
                 throw new Error(embeddingLocalization_1.errorMessages['AnonymousEmailandGroup']);
             }
             if (this._isEmptyOrSpaces(groupName)) {
                 throw new Error(embeddingLocalization_1.errorMessages['AnonymousGroup']);
             }
-            if (this._isEmptyOrSpaces(userEmail)) {
+            if (this._isEmptyOrSpaces(userEmail) && this._isEmptyOrSpaces(userIdentifier)) {
                 throw new Error(embeddingLocalization_1.errorMessages['AnonymousEmail']);
             }
         }
@@ -3770,6 +3781,40 @@ class BoldBI {
         if (this.embedOptions.mode != BoldBI.Mode.AIAssistant && !this.optimizedAssetsActive) {
             this._loadDependentDesignerFiles(this);
         }
+    }
+    /**
+     * Reads the filters the page supplied for the AI features. They may be given at the top level of the embed
+     * options or under settings.aiAssistant (or embedAiAssistant), in any letter case. The Bold BI server combines
+     * them with the filters in the signed embed token and never lets them widen what the token allows.
+     */
+    _getAiEmbedFilters() {
+        var _a;
+        const pick = (source, names) => {
+            if (!source) {
+                return [];
+            }
+            for (const key of Object.keys(source)) {
+                if (names.indexOf(key.toLowerCase()) >= 0 && Array.isArray(source[`${key}`])) {
+                    return source[`${key}`];
+                }
+            }
+            return [];
+        };
+        const sources = [(_a = this.embedOptions.settings) === null || _a === void 0 ? void 0 : _a.aiAssistant, this.embedOptions.settings, this.embedOptions.embedAiAssistant, this.embedOptions];
+        let dataSourceFilters = [];
+        let dashboardParameters = [];
+        for (const source of sources) {
+            if (dataSourceFilters.length === 0) {
+                dataSourceFilters = pick(source, ['datasourcefilters']);
+            }
+            if (dashboardParameters.length === 0) {
+                dashboardParameters = pick(source, ['dashboardparameters']);
+            }
+        }
+        if (dataSourceFilters.length === 0 && dashboardParameters.length === 0) {
+            return null;
+        }
+        return { dataSourceFilters: dataSourceFilters, dashboardParameters: dashboardParameters };
     }
     _loadBingmapDependentFiles() {
         const scriptTag = document.createElement('script');
@@ -6763,8 +6808,13 @@ class BoldBI {
             '&embed_timestamp=' + Math.round((new Date()).getTime() / 1000) +
             '&embed_expirationtime=' + this.embedOptions.expirationTime;
         if (this.embedOptions.anonymousToken.isEnabled) {
-            const { groupName, userEmail } = this.embedOptions.anonymousToken;
-            embedQueryString += `&embed_user_email=${userEmail}&embed_anonymous_token=true&embed_authorize_group=${groupName}`;
+            const { groupName, userEmail, userIdentifier } = this.embedOptions.anonymousToken;
+            const identity = this._isEmptyOrSpaces(userIdentifier) ? `embed_user_email=${userEmail}` : `embed_anonymous_user_id=${encodeURIComponent(userIdentifier)}`;
+            embedQueryString += `&${identity}&embed_anonymous_token=true&embed_authorize_group=${groupName}`;
+        }
+        if (this.embedOptions.embedUserUsername !== undefined) {
+            const username = encodeURIComponent(this.embedOptions.embedUserUsername);
+            embedQueryString += `&embed_user_username=${username}`;
         }
         if (this.embedOptions.viewId) {
             embedQueryString = embedQueryString +
@@ -6855,6 +6905,35 @@ class BoldBI {
     }
     _isNullOrUndefined(value) {
         return value == undefined || value == null;
+    }
+    _validateEmbedUsername(options) {
+        var _a, _b, _c;
+        if (options.embedUserUsername === undefined) {
+            return;
+        }
+        if (typeof options.embedUserUsername !== 'string' || !options.embedUserUsername.trim()) {
+            throw new Error(embeddingLocalization_1.errorMessages['InvalidEmbedUsername']);
+        }
+        const authorizationUrl = (_a = options.authorizationServer) === null || _a === void 0 ? void 0 : _a.url;
+        if (typeof authorizationUrl !== 'string' || !authorizationUrl.trim() || options.environment === BoldBI.Environment.Cloud || options.enableDomainMasking ||
+            options.token || options.embedToken || ((_b = options.anonymousToken) === null || _b === void 0 ? void 0 : _b.isEnabled) || options.embedType === BoldBI.EmbedType.IFrame ||
+            this.useIframeForStrictCsp || options.iframeUrl || ((_c = options.settings) === null || _c === void 0 ? void 0 : _c.iframeUrl) || options.isPublicDashboard) {
+            throw new Error(embeddingLocalization_1.errorMessages['EmbedUsernameAuthorization']);
+        }
+    }
+    _validateAnonymousToken(options) {
+        var _a;
+        if (!((_a = options.anonymousToken) === null || _a === void 0 ? void 0 : _a.isEnabled)) {
+            return;
+        }
+        // These values are appended to the signed query string as typed, so reserved characters could add fields.
+        const { groupName, userEmail, userIdentifier } = options.anonymousToken;
+        if (!this._isEmptyOrSpaces(userIdentifier) && !this._isEmptyOrSpaces(userEmail)) {
+            throw new Error(embeddingLocalization_1.errorMessages['AnonymousSingleIdentity']);
+        }
+        if ([groupName, userEmail, userIdentifier].some(value => typeof value === 'string' && /[&=#+%]/.test(value))) {
+            throw new Error(embeddingLocalization_1.errorMessages['InvalidAnonymousCharacters']);
+        }
     }
     _isUrl(str) {
         let url;

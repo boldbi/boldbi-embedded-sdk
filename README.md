@@ -40,9 +40,6 @@ In case of any questions regarding the use of `Bold BI Embedding`, please [conta
 
 Please refer to the `Bold BI` Product Release Notes on this [Release History](https://www.boldbi.com/release-history/?utm_source=github&utm_medium=backlinks) page.
 
-### Improvement
-
-* Added native Public and Specific Group visibility controls for Server dashboard/widget comments and dashboard comments in JavaScript-based embedding.
 
 ## License Information
 
