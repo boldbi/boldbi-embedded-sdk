@@ -5980,7 +5980,7 @@ class BoldBI {
             'DashboardItemId': commentType == 'dashboard' ? ((this.isMultiTab ? args.multitabDashboardId : args.dashboardId)) : (args.dashboardId),
             'ItemType': commentType,
             'ParentItemId': this.isMultiTab ? args.multitabDashboardId : null,
-            'CommentAction': 3, //To get dashboard comment or widget comment from server.
+            'CommentAction': 3,
             'OrderBy': 1 //To get the comment in decending order (newly added first).
         };
         var token = this._validatetoken(this.accessToken);
@@ -6061,8 +6061,8 @@ class BoldBI {
                 'ItemId': arg.dashboardId,
                 'ParentId': arg.parentCommentId,
                 'ParentItemId': arg.multitabDashboardId,
-                'CommentAction': 0, //To add comment in server
-                'CurrentDate': isoStr, // Current time
+                'CommentAction': 0,
+                'CurrentDate': isoStr,
                 'Url': this.dashboardUrl
             };
             var token = this._validatetoken(this.accessToken);
@@ -6122,8 +6122,8 @@ class BoldBI {
                 'DashboardItemId': arg.dashboardId,
                 'ParentId': arg.parentCommentId,
                 'ParentItemId': arg.multitabDashboardId,
-                'CommentAction': 0, // To add comment in server
-                'CurrentDate': isoStr, // Current time
+                'CommentAction': 0,
+                'CurrentDate': isoStr,
                 'Url': this.dashboardUrl
             };
             var token = this._validatetoken(this.accessToken);
@@ -6177,8 +6177,8 @@ class BoldBI {
                 'CommentId': arg.commentId,
                 'ItemId': arg.dashboardId,
                 'ParentItemId': arg.multitabDashboardId,
-                'CommentAction': 2, // To delete comment in server
-                'CurrentDate': isoStr, // Current time
+                'CommentAction': 2,
+                'CurrentDate': isoStr,
                 'Url': this.dashboardUrl
             };
             var token = this._validatetoken(this.accessToken);
@@ -6232,8 +6232,8 @@ class BoldBI {
                 'ItemId': arg.widgetId,
                 'DashboardItemId': arg.dashboardId,
                 'ParentItemId': arg.multitabDashboardId,
-                'CommentAction': 2, // To delete comment in server
-                'CurrentDate': isoStr, // Current time
+                'CommentAction': 2,
+                'CurrentDate': isoStr,
                 'Url': this.dashboardUrl
             };
             var token = this._validatetoken(this.accessToken);
@@ -6286,8 +6286,8 @@ class BoldBI {
                 'CommentId': arg.commentId,
                 'ItemId': arg.dashboardId,
                 'ParentItemId': arg.multitabDashboardId,
-                'CommentAction': 1, // To edit comment in server
-                'CurrentDate': isoStr, // Current time
+                'CommentAction': 1,
+                'CurrentDate': isoStr,
                 'Url': this.dashboardUrl
             };
             var token = this._validatetoken(this.accessToken);
@@ -6346,8 +6346,8 @@ class BoldBI {
                 'ItemId': arg.widgetId,
                 'DashboardItemId': arg.dashboardId,
                 'ParentItemId': arg.multitabDashboardId,
-                'CommentAction': 1, // To edit comment in server
-                'CurrentDate': isoStr, // Current time
+                'CommentAction': 1,
+                'CurrentDate': isoStr,
                 'Url': this.dashboardUrl
             };
             var token = this._validatetoken(this.accessToken);

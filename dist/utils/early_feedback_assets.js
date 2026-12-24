@@ -9,7 +9,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.beginEarlyFeedbackAssets = beginEarlyFeedbackAssets;
+exports.beginEarlyFeedbackAssets = void 0;
 /** Optional static visual assets. Never carries tokens, dashboard data or access grants. */
 const flights = new Map();
 function resourceBase(value) {
@@ -120,3 +120,4 @@ function beginEarlyFeedbackAssets(serverRoot, nonce) {
     flights.set(base.href, pending);
     return pending;
 }
+exports.beginEarlyFeedbackAssets = beginEarlyFeedbackAssets;

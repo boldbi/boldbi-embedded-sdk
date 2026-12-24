@@ -9,12 +9,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.prepareOptimizedViewerAssets = prepareOptimizedViewerAssets;
-exports.unsupportedViewerWidgetTypes = unsupportedViewerWidgetTypes;
-exports.selectiveViewerAssetsActive = selectiveViewerAssetsActive;
-exports.reserveLegacyViewerAssets = reserveLegacyViewerAssets;
-exports.viewerReleaseRendersAllTypes = viewerReleaseRendersAllTypes;
-exports.activateOptimizedViewerAssets = activateOptimizedViewerAssets;
+exports.activateOptimizedViewerAssets = exports.viewerReleaseRendersAllTypes = exports.reserveLegacyViewerAssets = exports.selectiveViewerAssetsActive = exports.unsupportedViewerWidgetTypes = exports.prepareOptimizedViewerAssets = void 0;
 const coordinatorKey = '__boldbiSdkViewerAssetsV1';
 const metadata = new Map();
 const own = (value, key) => value != null && Object.prototype.hasOwnProperty.call(value, key);
@@ -301,6 +296,7 @@ function prepareOptimizedViewerAssets(root, nonce = '') {
     metadata.set(canonical, result);
     return result;
 }
+exports.prepareOptimizedViewerAssets = prepareOptimizedViewerAssets;
 const widgetTypePrefix = 'Syncfusion.Dashboard.Web.Serialization.Model.DOM.';
 /** Layout widget types the validated release cannot render (mirrors the server's ViewerWidgetTypeGate). */
 function unsupportedViewerWidgetTypes(contract, nativeTypes) {
@@ -308,6 +304,7 @@ function unsupportedViewerWidgetTypes(contract, nativeTypes) {
     return nativeTypes.filter(type => typeof type !== 'string' || !/^[A-Za-z0-9]{1,64}$/.test(type) ||
         !own(types, widgetTypePrefix + type + 'Properties') || !Array.isArray(types[widgetTypePrefix + type + 'Properties']));
 }
+exports.unsupportedViewerWidgetTypes = unsupportedViewerWidgetTypes;
 function conflict() { return Error('Viewer resource mode or release conflict; clean reload required'); }
 function coordinator() { return window[coordinatorKey]; }
 function install(state) { Object.defineProperty(window, coordinatorKey, { value: state }); }
@@ -323,6 +320,7 @@ function legacyPresent() {
  * @returns {boolean} True once selective activation completed on this page.
  */
 function selectiveViewerAssetsActive() { const state = coordinator(); return !!state && state.mode === 'selective'; }
+exports.selectiveViewerAssetsActive = selectiveViewerAssetsActive;
 function reserveLegacyViewerAssets() {
     const state = coordinator();
     if (state && state.mode !== 'legacy' || existingResources()) {
@@ -332,13 +330,15 @@ function reserveLegacyViewerAssets() {
         install({ mode: 'legacy' });
     }
 }
+exports.reserveLegacyViewerAssets = reserveLegacyViewerAssets;
 /** Whether the release renders every widget type it knows; then no dashboard type can need legacy delivery. */
 function viewerReleaseRendersAllTypes(contract) {
     const types = contract && contract.selective && contract.selective.types;
     return record(types) && Object.keys(types).every(key => Array.isArray(types[key]));
 }
-function activateOptimizedViewerAssets(root_1) {
-    return __awaiter(this, arguments, void 0, function* (root, nonce = '', gate = null) {
+exports.viewerReleaseRendersAllTypes = viewerReleaseRendersAllTypes;
+function activateOptimizedViewerAssets(root, nonce = '', gate = null) {
+    return __awaiter(this, void 0, void 0, function* () {
         const url = rootUrl(root);
         if (!url) {
             return false;
@@ -572,3 +572,4 @@ function activateOptimizedViewerAssets(root_1) {
         return state.promise;
     });
 }
+exports.activateOptimizedViewerAssets = activateOptimizedViewerAssets;

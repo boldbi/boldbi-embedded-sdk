@@ -9,8 +9,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.prefetchEarlyFeedbackProjection = prefetchEarlyFeedbackProjection;
-exports.earlyLayoutWidgetTypes = earlyLayoutWidgetTypes;
+exports.earlyLayoutWidgetTypes = exports.prefetchEarlyFeedbackProjection = void 0;
 // isPublic: an anonymous public dashboard. The request carries no Authorization; the designer service validates
 // the dashboard as public (IsPublic header) and bi-api returns its layout only when the item is marked public.
 function prefetchEarlyFeedbackProjection(owner, path, serviceUrl, tenantUrl, site, token, hasAPIKey, isPublic = false) {
@@ -100,6 +99,7 @@ function prefetchEarlyFeedbackProjection(owner, path, serviceUrl, tenantUrl, sit
             controller.abort();
         } } };
 }
+exports.prefetchEarlyFeedbackProjection = prefetchEarlyFeedbackProjection;
 // Native widget types named by an early layout projection: every laid-out widget plus the types a
 // Tabbed outer coverage omitted. Null when the projection carries no widget list (layout unknown).
 function earlyLayoutWidgetTypes(projection) {
@@ -113,3 +113,4 @@ function earlyLayoutWidgetTypes(projection) {
     }
     return types.filter((type, index) => types.indexOf(type) === index);
 }
+exports.earlyLayoutWidgetTypes = earlyLayoutWidgetTypes;
